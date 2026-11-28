@@ -73,4 +73,571 @@ function updateCat(v){selectedCat=v;makeChips('categories',categories,selectedCa
 makeChips('languages',languages,selectedLang,updateLang);makeChips('categories',categories,selectedCat,updateCat);
 $('search').addEventListener('input',render);$('clear').onclick=()=>{$('search').value='';selectedLang='All languages';selectedCat='All categories';makeChips('languages',languages,selectedLang,updateLang);makeChips('categories',categories,selectedCat,updateCat);render()};$('year').textContent=new Date().getFullYear();render();
 </script>
+  
+<!-- ReadWorld: Government Jobs & Exam Updates -->
+<section id="government-jobs" class="rw-jobs">
+  <style>
+    .rw-jobs {
+      font-family: Arial, sans-serif;
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 20px;
+      color: #1f2937;
+    }
+
+    .rw-jobs * {
+      box-sizing: border-box;
+    }
+
+    .rw-jobs h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #173c62;
+    }
+
+    .rw-jobs .rw-intro {
+      color: #64748b;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .rw-jobs .rw-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .rw-jobs input,
+    .rw-jobs select {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+      min-width: 0;
+    }
+
+    .rw-jobs input {
+      flex: 1;
+    }
+
+    .rw-jobs select {
+      flex: 0 1 220px;
+    }
+
+    .rw-jobs .rw-group {
+      margin-bottom: 28px;
+    }
+
+    .rw-jobs .rw-group h3 {
+      font-size: 20px;
+      color: #173c62;
+      margin-bottom: 14px;
+    }
+
+    .rw-jobs .rw-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+      );
+      gap: 14px;
+    }
+
+    .rw-jobs .rw-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      background: white;
+      transition: box-shadow 0.2s;
+    }
+
+    .rw-jobs .rw-card:hover {
+      box-shadow: 0 4px 14px #00000012;
+    }
+
+    .rw-jobs .rw-card h4 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .rw-jobs .rw-card p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .rw-jobs .rw-card a {
+      color: #1769aa;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .rw-jobs .rw-card a:hover {
+      text-decoration: underline;
+    }
+
+    .rw-jobs .rw-tag {
+      display: inline-block;
+      background: #eaf3fc;
+      color: #1769aa;
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rw-jobs .rw-empty {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+      .rw-jobs {
+        padding: 14px;
+      }
+
+      .rw-jobs h2 {
+        font-size: 23px;
+      }
+
+      .rw-jobs .rw-controls {
+        flex-direction: column;
+      }
+
+      .rw-jobs input,
+      .rw-jobs select {
+        width: 100%;
+        flex: auto;
+      }
+    }
+  </style>
+
+  <h2>Government Jobs &amp; Exam Updates</h2>
+
+  <p class="rw-intro">
+    Find official government recruitment websites, exam
+    notifications, application forms, admit cards and results
+    from trusted sources across India.
+  </p>
+
+  <div class="rw-controls">
+    <input
+      type="search"
+      id="rwJobSearch"
+      placeholder="Search UPSC, SSC, APPSC, exams..."
+      aria-label="Search government jobs and exams"
+    >
+
+    <select id="rwJobCategory" aria-label="Filter by category">
+      <option value="all">All categories</option>
+      <option value="central">Central Government Jobs</option>
+      <option value="state">State Government Jobs</option>
+      <option value="banking">Banking Jobs</option>
+      <option value="education">Education & Entrance Exams</option>
+      <option value="other">Other Recruitment</option>
+    </select>
+  </div>
+
+  <div id="rwJobResults">
+
+    <!-- Central Government Jobs -->
+    <div class="rw-group" data-group="central">
+      <h3>Central Government Jobs</h3>
+
+      <div class="rw-grid">
+
+        <article class="rw-card" data-category="central">
+          <span class="rw-tag">Civil Services</span>
+          <h4>UPSC</h4>
+          <p>
+            Civil Services, NDA, CDS, Engineering Services,
+            examination calendars and recruitment results.
+          </p>
+          <a href="https://upsc.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official UPSC website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="central">
+          <span class="rw-tag">Staff Selection</span>
+          <h4>SSC</h4>
+          <p>
+            CGL, CHSL, MTS, GD Constable, Stenographer
+            and other central government examinations.
+          </p>
+          <a href="https://ssc.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official SSC website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="central">
+          <span class="rw-tag">Railways</span>
+          <h4>Railway Recruitment Boards</h4>
+          <p>
+            Railway recruitment notifications, application
+            forms, exam schedules and results.
+          </p>
+          <a href="https://www.rrbapply.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            RRB Apply portal ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="central">
+          <span class="rw-tag">Employment Services</span>
+          <h4>National Career Service</h4>
+          <p>
+            Employment services, job search and
+            career-related resources.
+          </p>
+          <a href="https://www.ncs.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official NCS website ↗
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- State Government Jobs -->
+    <div class="rw-group" data-group="state">
+      <h3>State Government Jobs</h3>
+
+      <div class="rw-grid">
+
+        <article class="rw-card" data-category="state">
+          <span class="rw-tag">Andhra Pradesh</span>
+          <h4>APPSC</h4>
+          <p>
+            Group I, Group II, Group III, Group IV,
+            state services and recruitment notifications.
+          </p>
+          <a href="https://portal-psc.ap.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official APPSC website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="state">
+          <span class="rw-tag">Andhra Pradesh</span>
+          <h4>AP Police Recruitment</h4>
+          <p>
+            Police Constable, Sub-Inspector and
+            other police recruitment updates.
+          </p>
+          <a href="https://apprb.ap.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            AP Police Recruitment Board ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="state">
+          <span class="rw-tag">Andhra Pradesh</span>
+          <h4>AP School Education</h4>
+          <p>
+            School education information, teacher
+            recruitment and department updates.
+          </p>
+          <a href="https://cse.ap.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official education portal ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="state">
+          <span class="rw-tag">State PSCs</span>
+          <h4>Other State Public Service Commissions</h4>
+          <p>
+            Find recruitment websites for other
+            Indian states and union territories.
+          </p>
+          <a href="https://upsc.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Start with official recruitment resources ↗
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Banking Jobs -->
+    <div class="rw-group" data-group="banking">
+      <h3>Banking Jobs</h3>
+
+      <div class="rw-grid">
+
+        <article class="rw-card" data-category="banking">
+          <span class="rw-tag">Banking</span>
+          <h4>IBPS</h4>
+          <p>
+            Bank PO, Clerk, Specialist Officer
+            and Regional Rural Bank recruitment.
+          </p>
+          <a href="https://www.ibps.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official IBPS website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="banking">
+          <span class="rw-tag">Banking</span>
+          <h4>SBI Careers</h4>
+          <p>
+            SBI PO, Junior Associate and
+            specialist recruitment opportunities.
+          </p>
+          <a href="https://sbi.co.in/web/careers"
+             target="_blank" rel="noopener noreferrer">
+            Official SBI careers ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="banking">
+          <span class="rw-tag">Banking</span>
+          <h4>RBI Opportunities</h4>
+          <p>
+            RBI Grade B, Assistant and
+            specialist recruitment opportunities.
+          </p>
+          <a href="https://opportunities.rbi.org.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official RBI opportunities ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="banking">
+          <span class="rw-tag">Banking</span>
+          <h4>NABARD</h4>
+          <p>
+            Agriculture, rural development and
+            banking recruitment information.
+          </p>
+          <a href="https://www.nabard.org/"
+             target="_blank" rel="noopener noreferrer">
+            Official NABARD website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="banking">
+          <span class="rw-tag">Financial Regulation</span>
+          <h4>SEBI</h4>
+          <p>
+            Recruitment opportunities in securities
+            markets and financial regulation.
+          </p>
+          <a href="https://www.sebi.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official SEBI website ↗
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Education and Entrance Exams -->
+    <div class="rw-group" data-group="education">
+      <h3>Education &amp; Entrance Exams</h3>
+
+      <div class="rw-grid">
+
+        <article class="rw-card" data-category="education">
+          <span class="rw-tag">Entrance Exams</span>
+          <h4>National Testing Agency</h4>
+          <p>
+            Official exam information, notices,
+            application forms and results.
+          </p>
+          <a href="https://www.nta.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official NTA website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="education">
+          <span class="rw-tag">Engineering</span>
+          <h4>JEE Main</h4>
+          <p>
+            Engineering entrance examination
+            notifications, schedules and results.
+          </p>
+          <a href="https://jeemain.nta.nic.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official JEE Main website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="education">
+          <span class="rw-tag">Medical</span>
+          <h4>NEET UG</h4>
+          <p>
+            Medical entrance exam notifications,
+            application forms and results.
+          </p>
+          <a href="https://neet.nta.nic.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official NEET website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="education">
+          <span class="rw-tag">Teaching</span>
+          <h4>UGC NET</h4>
+          <p>
+            Eligibility test information for
+            teaching and research careers.
+          </p>
+          <a href="https://ugcnet.nta.nic.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official UGC NET website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="education">
+          <span class="rw-tag">Teaching</span>
+          <h4>CTET</h4>
+          <p>
+            Central Teacher Eligibility Test
+            notifications and examination updates.
+          </p>
+          <a href="https://ctet.nic.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official CTET website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="education">
+          <span class="rw-tag">School Results</span>
+          <h4>CBSE Results</h4>
+          <p>
+            Official CBSE examination
+            results and related announcements.
+          </p>
+          <a href="https://results.cbse.nic.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official CBSE results ↗
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Other Recruitment -->
+    <div class="rw-group" data-group="other">
+      <h3>Other Recruitment</h3>
+
+      <div class="rw-grid">
+
+        <article class="rw-card" data-category="other">
+          <span class="rw-tag">Space Research</span>
+          <h4>ISRO</h4>
+          <p>
+            Space research, scientific,
+            engineering and technical recruitment.
+          </p>
+          <a href="https://www.isro.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official ISRO website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="other">
+          <span class="rw-tag">Defence Research</span>
+          <h4>DRDO</h4>
+          <p>
+            Defence research, scientific and
+            technical recruitment opportunities.
+          </p>
+          <a href="https://www.drdo.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official DRDO website ↗
+          </a>
+        </article>
+
+        <article class="rw-card" data-category="other">
+          <span class="rw-tag">Postal Recruitment</span>
+          <h4>India Post GDS</h4>
+          <p>
+            Gramin Dak Sevak recruitment
+            notifications and application portal.
+          </p>
+          <a href="https://www.indiapostgdsonline.gov.in/"
+             target="_blank" rel="noopener noreferrer">
+            Official India Post GDS portal ↗
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+
+  <p id="rwJobEmpty" class="rw-empty">
+    No matching websites found. Try another search.
+  </p>
+
+  <p style="font-size:13px;color:#64748b;margin-top:25px;">
+    ReadWorld is an independent information directory and is not
+    affiliated with these recruitment authorities. Always verify
+    vacancies, eligibility, application deadlines and fees on the
+    official website before applying.
+  </p>
+
+  <script>
+    (function () {
+      const section = document.getElementById("government-jobs");
+      if (!section) return;
+
+      const search = section.querySelector("#rwJobSearch");
+      const category = section.querySelector("#rwJobCategory");
+      const cards = Array.from(section.querySelectorAll(".rw-card"));
+      const groups = Array.from(section.querySelectorAll(".rw-group"));
+      const empty = section.querySelector("#rwJobEmpty");
+
+      function filterJobs() {
+        const query = search.value.trim().toLowerCase();
+        const selected = category.value;
+        let visible = 0;
+
+        cards.forEach(function (card) {
+          const matchesText = card.textContent
+            .toLowerCase()
+            .includes(query);
+
+          const matchesCategory =
+            selected === "all" ||
+            card.dataset.category === selected;
+
+          const show = matchesText && matchesCategory;
+
+          card.style.display = show ? "" : "none";
+
+          if (show) visible++;
+        });
+
+        groups.forEach(function (group) {
+          const hasVisibleCard = Array.from(
+            group.querySelectorAll(".rw-card")
+          ).some(function (card) {
+            return card.style.display !== "none";
+          });
+
+          group.style.display = hasVisibleCard ? "" : "none";
+        });
+
+        empty.style.display = visible ? "none" : "block";
+      }
+
+      search.addEventListener("input", filterJobs);
+      category.addEventListener("change", filterJobs);
+    })();
+  </script>
+</section>
+<!-- End ReadWorld Government Jobs section -->
+
 </body></html>
