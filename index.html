@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ReadWorld helps you discover Indian newspapers, cinema, books, magazines, education and government resources by language.">
+<title>ReadWorld — India's reading destination</title>
+<style>
+:root{--ink:#172b4d;--blue:#1769aa;--muted:#64748b;--bg:#f4f7fb;--card:#fff;--line:#e2e8f0}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#182230}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:0 18px}.hero{background:linear-gradient(125deg,#12365b,#1769aa);color:#fff;padding:28px 0 34px}.brand{font-size:30px;font-weight:800;letter-spacing:-.7px}.tag{color:#dbeafe;margin-top:3px}.hero h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:28px 0 10px}.hero p{color:#e5efff;max-width:650px}.searchrow{display:flex;gap:8px;max-width:720px;margin-top:20px}.searchrow input{flex:1;min-width:0;padding:14px 15px;border:0;border-radius:10px;font-size:16px}.searchrow button,.chip{border:0;border-radius:9px;padding:11px 15px;background:#e8f2ff;color:#124d80;font-weight:650;cursor:pointer}.searchrow button{background:#ffcf5a;color:#25364a}.section{padding:25px 0}.section h2{font-size:21px;color:var(--ink);margin:0 0 13px}.sub{color:var(--muted);margin:-7px 0 15px;font-size:14px}.languages{display:flex;flex-wrap:wrap;gap:8px}.chip.active{background:#1769aa;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #0f172a08}.card h3{margin:0 0 7px;color:var(--ink);font-size:17px}.card p{color:var(--muted);font-size:13px;margin:0 0 10px}.links{display:flex;flex-wrap:wrap;gap:8px 13px;font-size:14px}.pill{font-size:11px;background:#eef5fc;color:#34536f;padding:3px 8px;border-radius:20px}.rowhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}.note{background:#fff8e6;border:1px solid #f5df9d;border-radius:12px;padding:13px 15px;color:#614b18;font-size:13px}.footer{background:#102b49;color:#d7e4f4;padding:24px 0;margin-top:20px;font-size:13px}.footer a{color:#fff}.hidden{display:none!important}.empty{color:var(--muted);padding:16px;text-align:center}.small{font-size:12px;color:var(--muted)}@media(max-width:560px){.searchrow{flex-direction:column}.searchrow button{padding:13px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand">🌐 ReadWorld</div><div class="tag">India's reading destination</div>
+  <h1>Every language. Every interest. One destination.</h1>
+  <p>Discover newspapers, cinema, books, magazines, education and government resources from across India. ReadWorld links you to the original websites.</p>
+  <div class="searchrow"><input id="search" type="search" placeholder="Search a newspaper, book site, cinema or resource…" aria-label="Search ReadWorld"><button id="clear">Clear search</button></div>
+</div></header>
+<main class="wrap">
+<section class="section"><h2>Choose a language</h2><p class="sub">Select a language to filter language-specific resources. All-India resources remain visible.</p><div class="languages" id="languages"></div></section>
+<section class="section"><div class="rowhead"><h2>Explore categories</h2><span class="pill">External links only</span></div><div class="languages" id="categories"></div></section>
+<div class="note">Access note: ReadWorld does not host newspaper editions, copy articles, share subscriptions or bypass publisher logins. Paid publishers may ask visitors to sign in or subscribe on their own websites.</div>
+<section class="section"><div class="rowhead"><h2 id="resultsTitle">Popular resources</h2><span class="small" id="count"></span></div><div class="grid" id="results"></div><div class="empty hidden" id="empty">No matching resources. Try another search or language.</div></section>
+<section class="section"><h2>How ReadWorld works</h2><div class="grid">
+ <article class="card"><h3>1. Discover</h3><p>Choose a language or category and search for a resource.</p></article>
+ <article class="card"><h3>2. Visit the source</h3><p>Open the publisher, library, cinema or government website in a new tab.</p></article>
+ <article class="card"><h3>3. Access fairly</h3><p>Follow the original site's registration, subscription and copyright terms.</p></article>
+</div></section>
+<section class="section"><h2>Suggest a resource</h2><div class="card"><p>Know a useful newspaper, magazine, book library or official portal? Send its name and official URL to the site owner for review.</p><a href="mailto:readworld@example.com?subject=ReadWorld%20resource%20suggestion">Email a suggestion</a><p class="small">Setup placeholder: replace readworld@example.com with your own contact email before publishing.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap"><strong>ReadWorld</strong><p>Independent resource directory. ReadWorld is not affiliated with the publishers or government services listed here. Names and marks belong to their respective owners.</p><p><a href="#">About</a> · <a href="mailto:readworld@example.com">Contact</a> · <a href="#">Privacy</a> · <a href="#">Corrections</a></p><span>© <span id="year"></span> ReadWorld. External websites have their own terms and privacy policies.</span></div></footer>
+<script>
+const languages=['All languages','English','हिन्दी','తెలుగు','தமிழ்','മലയാളം','ಕನ್ನಡ','मराठी','বাংলা','ગુજરાતી','ਪੰਜਾਬੀ','ଓଡ଼ିଆ','অসমীয়া','اردو','संस्कृत','Kashmiri','Sindhi','Konkani','Manipuri','Bodo','Dogri','Maithili','Santali'];
+const categories=['All categories','Newspapers','Daily news','Cinema','Books & magazines','Education','Government'];
+const resources=[
+ {name:'The Hindu',lang:'English',cat:'Newspapers',desc:'English newspaper and current affairs.',url:'https://www.thehindu.com/'},
+ {name:'The Indian Express',lang:'English',cat:'Newspapers',desc:'National and regional reporting.',url:'https://indianexpress.com/'},
+ {name:'Times of India',lang:'English',cat:'Newspapers',desc:'National news and city editions.',url:'https://timesofindia.indiatimes.com/'},
+ {name:'Eenadu',lang:'తెలుగు',cat:'Newspapers',desc:'Telugu newspaper and regional news.',url:'https://www.eenadu.net/'},
+ {name:'Sakshi',lang:'తెలుగు',cat:'Newspapers',desc:'Telugu news and e-paper information.',url:'https://www.sakshi.com/'},
+ {name:'Andhra Jyothy',lang:'తెలుగు',cat:'Newspapers',desc:'Telugu news publisher.',url:'https://www.andhrajyothy.com/'},
+ {name:'Dainik Jagran',lang:'हिन्दी',cat:'Newspapers',desc:'Hindi newspaper and news.',url:'https://www.jagran.com/'},
+ {name:'Dainik Bhaskar',lang:'हिन्दी',cat:'Newspapers',desc:'Hindi news and regional editions.',url:'https://www.bhaskar.com/'},
+ {name:'Dinamalar',lang:'தமிழ்',cat:'Newspapers',desc:'Tamil newspaper and news.',url:'https://www.dinamalar.com/'},
+ {name:'Daily Thanthi',lang:'தமிழ்',cat:'Newspapers',desc:'Tamil news publisher.',url:'https://www.dailythanthi.com/'},
+ {name:'Malayala Manorama',lang:'മലയാളം',cat:'Newspapers',desc:'Malayalam newspaper and news.',url:'https://www.manoramaonline.com/'},
+ {name:'Mathrubhumi',lang:'മലയാളം',cat:'Newspapers',desc:'Malayalam news publisher.',url:'https://www.mathrubhumi.com/'},
+ {name:'Vijay Karnataka',lang:'ಕನ್ನಡ',cat:'Newspapers',desc:'Kannada news publisher.',url:'https://vijaykarnataka.com/'},
+ {name:'Prajavani',lang:'ಕನ್ನಡ',cat:'Newspapers',desc:'Kannada newspaper.',url:'https://www.prajavani.net/'},
+ {name:'Lokmat',lang:'मराठी',cat:'Newspapers',desc:'Marathi newspaper and news.',url:'https://www.lokmat.com/'},
+ {name:'Loksatta',lang:'मराठी',cat:'Newspapers',desc:'Marathi newspaper.',url:'https://www.loksatta.com/'},
+ {name:'Anandabazar Patrika',lang:'বাংলা',cat:'Newspapers',desc:'Bengali newspaper and news.',url:'https://www.anandabazar.com/'},
+ {name:'BookMyShow',lang:'All languages',cat:'Cinema',desc:'Movie listings, trailers, showtimes and entertainment.',url:'https://in.bookmyshow.com/'},
+ {name:'IMDb',lang:'All languages',cat:'Cinema',desc:'Film, television and cast information.',url:'https://www.imdb.com/'},
+ {name:'National Digital Library of India',lang:'All languages',cat:'Books & magazines',desc:'Learning resources, books, papers and other academic materials.',url:'https://ndl.iitkgp.ac.in/'},
+ {name:'Project Gutenberg',lang:'English',cat:'Books & magazines',desc:'Free public-domain and rights-cleared eBooks; check territory-specific rights.',url:'https://www.gutenberg.org/'},
+ {name:'Sahitya Akademi open resources',lang:'All languages',cat:'Books & magazines',desc:'Curated open-access e-books, journals and literary resources.',url:'https://sahitya-akademi.gov.in/library/Open_Access_E-Resources.jsp'},
+ {name:'SWAYAM',lang:'All languages',cat:'Education',desc:'Government of India online courses.',url:'https://swayam.gov.in/'},
+ {name:'NPTEL',lang:'English',cat:'Education',desc:'Online courses from IITs and IISc.',url:'https://nptel.ac.in/'},
+ {name:'UGC Student Corner',lang:'All languages',cat:'Education',desc:'Scholarships, fellowships and student portals.',url:'https://www.ugc.gov.in/Home/student_Corner'},
+ {name:'National Scholarship Portal',lang:'All languages',cat:'Government',desc:'Official scholarship application and information portal.',url:'https://scholarships.gov.in/'},
+ {name:'India.gov.in',lang:'All languages',cat:'Government',desc:'National Portal of India and government information.',url:'https://www.india.gov.in/'},
+ {name:'Press Information Bureau',lang:'All languages',cat:'Daily news',desc:'Official Government of India press releases.',url:'https://pib.gov.in/'},
+ {name:'All India Radio News',lang:'All languages',cat:'Daily news',desc:'Public broadcaster news and updates.',url:'https://newsonair.gov.in/'},
+ {name:'National Career Service',lang:'All languages',cat:'Government',desc:'Government employment and career services.',url:'https://www.ncs.gov.in/'}
+];
+let selectedLang='All languages',selectedCat='All categories';
+const $=id=>document.getElementById(id);
+function makeChips(id,items,selected,onPick){$(id).innerHTML='';items.forEach(item=>{const b=document.createElement('button');b.className='chip'+(item===selected?' active':'');b.textContent=item;b.onclick=()=>onPick(item);$(id).appendChild(b)})}
+function render(){const q=$('search').value.trim().toLowerCase();const list=resources.filter(r=>(selectedLang==='All languages'||r.lang===selectedLang||r.lang==='All languages')&&(selectedCat==='All categories'||r.cat===selectedCat)&&(!q||[r.name,r.lang,r.cat,r.desc].join(' ').toLowerCase().includes(q)));$('results').innerHTML='';list.forEach(r=>{const a=document.createElement('article');a.className='card';const h=document.createElement('h3');h.textContent=r.name;const p=document.createElement('p');p.textContent=r.desc;const meta=document.createElement('div');meta.className='rowhead';const l=document.createElement('span');l.className='pill';l.textContent=r.lang;const c=document.createElement('span');c.className='pill';c.textContent=r.cat;meta.append(l,c);const link=document.createElement('a');link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Visit official website ↗';a.append(h,p,meta,link);$('results').appendChild(a)});$('count').textContent=list.length+' resources';$('empty').classList.toggle('hidden',list.length!==0);$('resultsTitle').textContent=q?'Search results':'Popular resources'}
+// Language and category filters use named handlers so the controls remain reliable.
+function updateLang(v){selectedLang=v;makeChips('languages',languages,selectedLang,updateLang);render()}
+function updateCat(v){selectedCat=v;makeChips('categories',categories,selectedCat,updateCat);render()}
+makeChips('languages',languages,selectedLang,updateLang);makeChips('categories',categories,selectedCat,updateCat);
+$('search').addEventListener('input',render);$('clear').onclick=()=>{$('search').value='';selectedLang='All languages';selectedCat='All categories';makeChips('languages',languages,selectedLang,updateLang);makeChips('categories',categories,selectedCat,updateCat);render()};$('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
